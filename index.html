@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JAYDEN NAGEL — MULTIDISCIPLINARY DESIGNER</title>
+<meta name="description" content="Jayden Nagel — multidisciplinary designer. Web, brand and print & digital design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #a50e1c;
+    --canvas: #f0ece3;
+    --canvas-deep: #e6e1d5;
+    --ink: #1c1a16;
+    --edge: 3mm;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; touch-action: none; }
+  body {
+    font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    background-color: var(--canvas);
+    color: var(--ink);
+    position: relative;
+  }
+  body.custom-cursor, body.custom-cursor * { cursor: none !important; }
+
+  #cursor {
+    position: fixed; left: 0; top: 0; z-index: 99;
+    pointer-events: none; opacity: 0;
+    transition: opacity 0.2s ease;
+    will-change: transform;
+  }
+  #cursor.on { opacity: 1; }
+  #cursor svg { display: block; }
+  #cursor.down svg { transform: scale(0.88); transform-origin: 10px 4px; }
+
+  #gl {
+    position: fixed; inset: 0; z-index: 2;
+    pointer-events: none;
+    opacity: 0; transition: opacity 0.8s ease;
+  }
+  body.gl-on #gl { opacity: 1; }
+
+  .page-texture {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      repeating-linear-gradient(0deg, rgba(120,108,90,0.055) 0px, rgba(120,108,90,0.055) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(120,108,90,0.055) 0px, rgba(120,108,90,0.055) 1px, transparent 1px, transparent 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  }
+  body.gl-on .page-texture { display: none; }
+
+  .nav-link {
+    position: fixed; top: var(--edge); z-index: 8;
+    background: none; border: none; cursor: pointer;
+    font: inherit; font-size: clamp(1.2rem, 2.3vw, 1.8rem);
+    text-transform: uppercase; color: var(--red);
+    padding: 0.4em 0.2em;
+  }
+  body.gl-on .nav-link { color: transparent; }
+  .nav-link:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  #menuBtn    { left: var(--edge); }
+  #contactBtn { right: var(--edge); }
+
+  .name { position: fixed; left: var(--edge); right: var(--edge); bottom: 0; z-index: 3; line-height: 0; }
+  .name svg { display: block; width: 100%; height: auto; }
+  .name text { font-family: "Archivo Black","Arial Black",Arial,sans-serif; fill: var(--red); letter-spacing: -0.01em; }
+  body.gl-on .name {
+    width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%);
+    left: 0; right: auto; white-space: nowrap;
+  }
+
+  .corner { position: fixed; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
+  body.gl-on .corner { display: none; }
+  .beneath, .fold {
+    position: fixed; top: 0;
+    width: calc(var(--d) * 1px); height: calc(var(--d) * 1px);
+    will-change: width, height, clip-path;
+  }
+  #cornerR .beneath, #cornerR .fold { right: 0; }
+  #cornerR .beneath { background: var(--red); clip-path: polygon(0 0, 100% 0, 100% 100%); z-index: 6; }
+  #cornerR .fold {
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    background: linear-gradient(225deg,#fbf9f3 0%,var(--canvas) 18%,var(--canvas-deep) 55%,#cfc8b8 78%,rgba(120,108,90,0.9) 100%);
+    filter: drop-shadow(-6px 8px 12px rgba(28,26,22,0.35)); z-index: 7;
+  }
+  #cornerR .fold::after { content:""; position:absolute; inset:0;
+    background: linear-gradient(225deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 7%); }
+  #cornerL .beneath, #cornerL .fold { left: 0; }
+  #cornerL .beneath { background: var(--red); clip-path: polygon(0 0, 100% 0, 0 100%); z-index: 6; }
+  #cornerL .fold {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    background: linear-gradient(135deg,#fbf9f3 0%,var(--canvas) 18%,var(--canvas-deep) 55%,#cfc8b8 78%,rgba(120,108,90,0.9) 100%);
+    filter: drop-shadow(6px 8px 12px rgba(28,26,22,0.35)); z-index: 7;
+  }
+  #cornerL .fold::after { content:""; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 7%); }
+
+  .beneath-content {
+    position: absolute; top: var(--edge);
+    display: flex; flex-direction: column;
+    font-size: clamp(1.3rem, 2.4vw, 2rem);
+    color: var(--canvas); pointer-events: none; white-space: nowrap;
+  }
+  #cornerR .beneath-content { right: var(--edge); text-align: right; }
+  #cornerL .beneath-content { left: var(--edge); }
+
+  .peek {
+    position: fixed; top: var(--edge); z-index: 5;
+    display: none; flex-direction: column;
+    font-size: clamp(1.3rem, 2.4vw, 2rem);
+    color: transparent; white-space: nowrap;
+    pointer-events: none;
+    padding: 0.4em 0.2em;
+  }
+  body.gl-on .peek { display: flex; }
+  #peekR { right: var(--edge); text-align: right; }
+  #peekL { left: var(--edge); }
+
+  .overlay {
+    position: fixed; inset: 0; z-index: 20;
+    background: var(--red); color: var(--canvas);
+    display: none; padding: var(--edge);
+  }
+  .overlay.open { display: block; animation: overlayIn 0.3s ease; }
+  /* GL mode: the shader's red under-page IS the open spread — the DOM layer stays
+     fully transparent so there is never a colour jump */
+  body.gl-on .overlay, body.gl-on .overlay.open { background: transparent; animation: none; }
+  @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+  .overlay .close {
+    position: absolute; top: var(--edge);
+    background: none; border: none; cursor: pointer;
+    font: inherit; text-transform: uppercase;
+    font-size: clamp(1.2rem, 2.3vw, 1.8rem);
+    color: var(--canvas); padding: 0.4em 0.2em;
+  }
+  /* CLOSE sits exactly where the opening button was */
+  #contactOverlay .close { right: var(--edge); }
+  #menuOverlay .close    { left: var(--edge); }
+  .overlay .close:hover, .overlay .close:focus-visible { text-decoration: underline; text-underline-offset: 0.3em; }
+  .overlay .close:focus-visible { outline: 2px solid var(--canvas); outline-offset: 3px; }
+  .overlay-inner { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.15em; }
+  .overlay a {
+    color: var(--canvas); text-decoration: none; display: block; width: fit-content;
+    font-size: clamp(1.6rem, 5.5vw, 4.5rem); line-height: 1.08; letter-spacing: -0.01em;
+  }
+  /* GL mode: link text is printed on the page by the shader; DOM copies are
+     invisible click targets whose underline still shows on hover */
+  body.gl-on .overlay a, body.gl-on .overlay .placeholder { color: transparent; }
+  .overlay a:hover, .overlay a:focus-visible {
+    text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em;
+    text-decoration-color: var(--canvas);
+  }
+  .overlay a:focus-visible { outline: 2px solid var(--canvas); outline-offset: 4px; }
+  .overlay .placeholder { font-size: clamp(1.6rem, 5.5vw, 4.5rem); line-height: 1.08; opacity: 0.55; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cornerL, #cornerR { display: none; }
+    .overlay.open { animation: none; }
+    body.gl-on .overlay, body.gl-on .overlay.open { background: var(--red); }
+    body.gl-on .overlay a, body.gl-on .overlay .placeholder { color: var(--canvas); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="page-texture" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div id="cursor" aria-hidden="true">
+    <svg width="54" height="54" viewBox="0 0 24 24">
+      <path d="M4.5 1.8 L4.5 19.2 L9 15.3 L11.7 21.3 L14.6 20 L11.9 14.1 L18 14.1 Z"
+            fill="#a50e1c" stroke="#f0ece3" stroke-width="0.8" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <button class="nav-link" id="menuBtn" aria-haspopup="dialog" aria-controls="menuOverlay">Menu</button>
+  <button class="nav-link" id="contactBtn" aria-haspopup="dialog" aria-controls="contactOverlay">Contact</button>
+
+  <h1 class="name" aria-label="Jayden Nagel">
+    <svg viewBox="0 0 1000 128" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <text x="0" y="122" font-size="150" textLength="1000" lengthAdjust="spacingAndGlyphs">JAYDEN NAGEL</text>
+    </svg>
+  </h1>
+
+  <div class="corner" id="cornerR" style="--d:0" aria-hidden="true">
+    <div class="beneath"><div class="beneath-content"><span>Open</span></div></div>
+    <div class="fold"></div>
+  </div>
+  <div class="corner" id="cornerL" style="--d:0" aria-hidden="true">
+    <div class="beneath"><div class="beneath-content"><span>Open</span></div></div>
+    <div class="fold"></div>
+  </div>
+
+  <div class="peek" id="peekR" aria-hidden="true"><span>Open</span></div>
+  <div class="peek" id="peekL" aria-hidden="true"><span>Open</span></div>
+
+  <div class="overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="close" data-close>Close</button>
+    <nav class="overlay-inner">
+      <span class="placeholder">Work — soon</span>
+      <span class="placeholder">Services — soon</span>
+      <span class="placeholder">About — soon</span>
+    </nav>
+  </div>
+  <div class="overlay" id="contactOverlay" role="dialog" aria-modal="true" aria-label="Contact">
+    <button class="close" data-close>Close</button>
+    <div class="overlay-inner">
+      <a href="mailto:jayden.nagel@gmail.com">jayden.nagel@gmail.com</a>
+      <a href="tel:+61491014913">+61 491 014 913</a>
+    </div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MM3 = 3 * 96 / 25.4;
+
+  /* ================= custom cursor ================= */
+  const cursorEl = document.getElementById('cursor');
+  if (!isTouch) {
+    document.body.classList.add('custom-cursor');
+    window.addEventListener('pointermove', e => {
+      cursorEl.classList.add('on');
+      cursorEl.style.transform = 'translate(' + (e.clientX - 10) + 'px,' + (e.clientY - 4) + 'px)';
+    });
+    document.documentElement.addEventListener('mouseleave', () => cursorEl.classList.remove('on'));
+    window.addEventListener('pointerdown', () => cursorEl.classList.add('down'));
+    window.addEventListener('pointerup',   () => cursorEl.classList.remove('down'));
+  }
+
+  /* ================= overlays ================= */
+  let lastTrigger = null;
+  function openOverlay(overlay, trigger) {
+    lastTrigger = trigger;
+    overlay.classList.add('open');
+    overlay.querySelector('.close').focus();
+  }
+  function closeAll() {
+    document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open'));
+    corners.forEach(c => {
+      if (c.holdOpen || c.opening) { c.holdOpen = false; c.opening = false; c.engaged = false; c.target = 0; }
+    });
+    if (lastTrigger) lastTrigger.focus();
+  }
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeAll));
+  document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => {
+    if (e.target.closest('a, button')) return;   // links and CLOSE keep their own behavior
+    closeAll();
+  }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const open = document.querySelector('.overlay.open');
+    if (!open) return;
+    const f = open.querySelectorAll('a, button');
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+    else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+  });
+
+  const menuBtn = document.getElementById('menuBtn');
+  const contactBtn = document.getElementById('contactBtn');
+
+  /* ================= curl state ================= */
+  const PEEK = 170, MIN = 130;
+  const MAX  = () => Math.min(window.innerWidth * 0.45, 460);
+  const ZONE = () => Math.min(window.innerWidth * 0.5, 520);
+  const FULL = () => (window.innerWidth + window.innerHeight) * 1.15 + 300;
+  const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  const light = { x: mouse.x, y: mouse.y };
+
+  const corners = [
+    { css: document.getElementById('cornerR'), peek: document.getElementById('peekR'), btn: contactBtn,
+      overlay: document.getElementById('contactOverlay'), side: 'right',
+      current: 0, target: 0, engaged: false, opening: false, holdOpen: false },
+    { css: document.getElementById('cornerL'), peek: document.getElementById('peekL'), btn: menuBtn,
+      overlay: document.getElementById('menuOverlay'), side: 'left',
+      current: 0, target: 0, engaged: false, opening: false, holdOpen: false }
+  ];
+
+  let glActive = false;
+
+  function foldDiagFor(c) {
+    const t = Math.max(0, Math.min(1, (c.current - 500) / (FULL() - 500)));
+    const e = t * t * (3 - 2 * t);
+    const phi = (62 - 34 * e) * Math.PI / 180;
+    const sx = Math.sin(phi), cy = Math.cos(phi);
+    return c.side === 'right' ? [-sx, cy] : [sx, cy];
+  }
+
+  corners.forEach(c => {
+    c.btn.addEventListener('click', () => {
+      if (c.suppressClick) { c.suppressClick = false; return; }
+      if (!glActive || reducedMotion) { openOverlay(c.overlay, c.btn); return; }
+      c.opening = true; c.engaged = false;
+      c.target = FULL();
+    });
+    if (!isTouch && !reducedMotion) {
+      c.btn.addEventListener('pointerenter', () => { if (c.opening || c.holdOpen) return; c.engaged = true; c.target = PEEK; });
+      c.btn.addEventListener('focus',        () => { if (c.opening || c.holdOpen) return; c.engaged = true; c.target = PEEK; });
+      c.btn.addEventListener('blur',         () => { if (c.opening || c.holdOpen) return; if (!c.pointerIn) { c.engaged = false; c.target = 0; } });
+    }
+  });
+
+  /* ---- grab the folded corner and pull it ---- */
+  window.addEventListener('pointerdown', e => {
+    if (document.querySelector('.overlay.open')) return;
+    if (!glActive || reducedMotion) return;
+    corners.forEach(c => {
+      if (c.opening || c.holdOpen) return;
+      const cx = c.side === 'right' ? window.innerWidth : 0;
+      const dx = Math.abs(e.clientX - cx), dy = e.clientY;
+      const canGrab = (c.current > 4 && dx < ZONE() && dy < ZONE()) || (dx < 150 && dy < 150);
+      if (!canGrab) return;
+      c.dragging = true;
+      c.dragStart = { x: e.clientX, y: e.clientY };
+      c.engaged = false;
+      const diag = foldDiagFor(c);
+      c.dragP0 = (e.clientX - cx) * diag[0] + e.clientY * diag[1];
+      c.dragD0 = c.current;                     // anchor: the grabbed spot stays under the cursor
+      c.vel = 0; c.lastAlong = c.dragP0; c.lastT = performance.now();
+    });
+  });
+  window.addEventListener('pointerup', () => {
+    corners.forEach(c => {
+      if (!c.dragging) return;
+      c.dragging = false;
+      const projected = c.current + (c.vel || 0) * 0.22;   // quarter-second of momentum
+      if (projected > FULL() * 0.36) {
+        c.opening = true; c.target = FULL();     // pulled or flicked far enough — it turns
+      } else {
+        c.target = 0;                            // settles back home
+      }
+    });
+  });
+
+  window.addEventListener('pointermove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    corners.forEach(c => {
+      if (!c.dragging) return;
+      const cx = c.side === 'right' ? window.innerWidth : 0;
+      const diag = foldDiagFor(c);
+      const along = (e.clientX - cx) * diag[0] + e.clientY * diag[1];
+      const now = performance.now();
+      const dt = Math.max(1, now - c.lastT);
+      const inst = (along - c.lastAlong) / dt * 1000 * 0.7071;   // fold-units per second
+      c.vel = 0.75 * c.vel + 0.25 * inst;
+      c.lastAlong = along; c.lastT = now;
+      c.target = Math.max(0, Math.min(FULL(), c.dragD0 + (along - c.dragP0) * 0.7071));
+      if (Math.hypot(e.clientX - c.dragStart.x, e.clientY - c.dragStart.y) > 10) c.suppressClick = true;
+    });
+    if (isTouch || reducedMotion) return;
+    corners.forEach(c => {
+      if (c.opening || c.holdOpen || c.dragging) return;
+      const cx = c.side === 'right' ? window.innerWidth : 0;
+      const dx = Math.abs(e.clientX - cx), dy = e.clientY;
+      const dist = Math.hypot(dx, dy);
+      const inZone = dx < ZONE() && dy < ZONE();
+      c.pointerIn = inZone;
+      if (c.engaged && inZone) {
+        const t = 1 - Math.min(dist / ZONE(), 1);
+        const eased = t * t * (3 - 2 * t);
+        c.target = MIN + eased * (MAX() - MIN);
+      } else if (c.engaged && !inZone) { c.engaged = false; c.target = 0; }
+    });
+  });
+
+  function stepCorners() {
+    corners.forEach(c => {
+      let k = c.target > c.current ? 0.16 : 0.10;
+      if (c.opening) k = 0.07;
+      if (c.dragging) k = 0.55;                  // the paper stays with your hand
+      c.current += (c.target - c.current) * k;
+      if (Math.abs(c.target - c.current) < 0.3) c.current = c.target;
+
+      if (c.opening && c.current > c.target * 0.93) {
+        c.opening = false; c.holdOpen = true;
+        openOverlay(c.overlay, c.btn);
+      }
+      c.css.style.setProperty('--d', c.current.toFixed(1));
+    });
+  }
+
+  /* ================= WebGL ================= */
+  let renderer, scene, camera, uniforms, clock;
+
+  function initGL() {
+    if (typeof THREE === 'undefined' || reducedMotion) return false;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: false });
+    } catch (e) { return false; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0xf0ece3, 1);
+    scene = new THREE.Scene();
+    clock = new THREE.Clock();
+
+    document.body.classList.add('gl-on');
+
+    const NOISE = `
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+      float vnoise(vec2 p){
+        vec2 i = floor(p), f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1,0)), f.x),
+                   mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
+      }
+    `;
+    const WEAVE = `
+      vec3 weaveNormal(vec2 P){
+        float fx = cos(P.x * 2.0944), fy = cos(P.y * 2.0944);
+        float ux = cos(P.x * 0.011 + 1.7) * sin(P.y * 0.007);
+        float uy = sin(P.x * 0.006) * cos(P.y * 0.009 + 0.4);
+        return normalize(vec3(-(fx * 0.10 + ux * 0.55), -(fy * 0.10 + uy * 0.55), 1.0));
+      }
+      vec3 weaveColor(vec2 P){
+        float wx = 0.5 + 0.5 * sin(P.x * 2.0944);
+        float wy = 0.5 + 0.5 * sin(P.y * 2.0944);
+        float thread = (wx + wy) * 0.5;
+        float slub = vnoise(P * 0.9) * 0.5 + vnoise(P * 0.23) * 0.5;
+        vec3 base = vec3(0.941, 0.925, 0.890);
+        base -= thread * 0.035;
+        base -= (slub - 0.5) * 0.05;
+        return base;
+      }
+      float cursorLight(vec2 P, vec3 N, vec2 M){
+        vec3 L = normalize(vec3(M - P, 300.0));
+        float d2 = dot(M - P, M - P);
+        float atten = 1.0 / (1.0 + d2 / 120000.0);
+        return max(dot(N, L), 0.0) * atten;
+      }
+      float foldS(vec2 P, vec2 corner, vec2 diagIn, float D){
+        return D - dot(P - corner, diagIn);
+      }
+      vec3 inkOn(vec3 col, vec2 P, float lite, sampler2D tex, vec2 res){
+        float ink = texture2D(tex, P / res).a;
+        vec3 red = vec3(0.647, 0.055, 0.110);
+        red *= 0.92 + 0.22 * lite;
+        red -= (weaveColor(P).r - 0.92) * 0.6;
+        return mix(col, red, ink * 0.985);
+      }
+    `;
+
+    uniforms = {
+      uTime:     { value: 0 },
+      uMouse:    { value: new THREE.Vector2(mouse.x, mouse.y) },
+      uRes:      { value: new THREE.Vector2(1, 1) },
+      uNameTex:  { value: new THREE.Texture() },
+      uNameRect: { value: new THREE.Vector4(0, 0, 1, 1) },
+      uUiTex:    { value: new THREE.Texture() },
+      uOpenTex:  { value: new THREE.Texture() },   // OPEN cue near each corner
+      uUnderTexR:{ value: new THREE.Texture() },   // contact contents printed under the page
+      uUnderTexL:{ value: new THREE.Texture() },   // menu contents printed under the page
+      uCornerR:  { value: new THREE.Vector2(0, 0) },
+      uCornerL:  { value: new THREE.Vector2(0, 0) },
+      uDiagR:    { value: new THREE.Vector2(-0.88, 0.47) },
+      uDiagL:    { value: new THREE.Vector2( 0.88, 0.47) },
+      uDR:       { value: 0 },  uDL:  { value: 0 },
+      uRR:       { value: 40 }, uRL:  { value: 40 },
+      uOAR:      { value: 0 },  uOAL: { value: 0 }   // OPEN cue alpha per corner
+    };
+
+    const bgMat = new THREE.ShaderMaterial({
+      uniforms,
+      side: THREE.DoubleSide,
+      vertexShader: `
+        varying vec2 vP;
+        void main(){
+          vP = (modelMatrix * vec4(position, 1.0)).xy;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: NOISE + WEAVE + `
+        varying vec2 vP;
+        uniform float uTime, uDR, uDL, uRR, uRL, uOAR, uOAL;
+        uniform vec2 uMouse, uRes, uCornerR, uCornerL, uDiagR, uDiagL;
+        uniform sampler2D uNameTex, uUiTex, uOpenTex, uUnderTexR, uUnderTexL;
+        uniform vec4 uNameRect;
+        void main(){
+          vec2 P = vP;
+          vec3 N = weaveNormal(P);
+          vec3 col = weaveColor(P);
+          float lite = cursorLight(P, N, uMouse);
+          col *= 0.94 + 0.30 * lite;
+
+          vec2 nUV = (P - uNameRect.xy) / uNameRect.zw;
+          if (nUV.x > 0.0 && nUV.x < 1.0 && nUV.y > 0.0 && nUV.y < 1.0) {
+            float ink = texture2D(uNameTex, nUV).a;
+            vec3 red = vec3(0.647, 0.055, 0.110);
+            red *= 0.92 + 0.22 * lite;
+            red -= (weaveColor(P).r - 0.92) * 0.6;
+            col = mix(col, red, ink * 0.985);
+          }
+          col = inkOn(col, P, lite, uUiTex, uRes);
+
+          float sR = foldS(P, uCornerR, uDiagR, uDR);
+          float sL = foldS(P, uCornerL, uDiagL, uDL);
+          float s = max(sR, sL);
+          float rr = sR > sL ? uRR : uRL;
+          if (s > 2.5) {
+            vec2 uv = P / uRes;
+            bool isR = sR > sL;
+            float slub = vnoise(P * 0.7);
+            vec3 under = vec3(0.647, 0.055, 0.110) * (0.93 + 0.07 * slub);
+
+            // contents are PRINTED on the under-page — the paper simply uncovers them
+            float ca = isR ? texture2D(uUnderTexR, uv).a : texture2D(uUnderTexL, uv).a;
+            float oa = texture2D(uOpenTex, uv).a * (isR ? uOAR : uOAL);
+            under = mix(under, vec3(0.941, 0.925, 0.890), min(ca + oa, 1.0));
+
+            // light + the fold's cast shadow act on page AND print together — like real paper
+            under *= 0.92 + 0.25 * cursorLight(P, vec3(0.0, 0.0, 1.0), uMouse);
+            // cast shadow: reach swings away from the cursor light, and both reach and
+            // depth grow with the roll of the paper — heavier paper, heavier shadow
+            vec2 diagSel = isR ? uDiagR : uDiagL;
+            float toward = clamp(dot(uMouse - P, diagSel) / 400.0, 0.0, 1.5);
+            float reach = rr * (1.3 + 1.6 * toward);
+            float depth = 0.26 + 0.14 * clamp(rr / 240.0, 0.0, 1.0);
+            under *= 1.0 - depth * smoothstep(reach, 2.5, s)
+                         - 0.10 * smoothstep(reach * 2.6, 2.5, s);
+            col = under;
+          }
+
+          float g = (hash(P + fract(uTime) * 137.0) - 0.5) * 0.05;
+          col += g;
+          vec2 q = P / uRes - 0.5;
+          col *= 1.0 - 0.14 * dot(q, q) * 2.2;
+
+          gl_FragColor = vec4(col, 1.0);
+        }`
+    });
+
+    function curlMaterial(cornerU, diagU, dU, rU) {
+      return new THREE.ShaderMaterial({
+        uniforms,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec2 vOrig, vCur;
+          varying vec3 vN;
+          varying float vS, vTh;
+          uniform vec2 ${cornerU}, ${diagU};
+          uniform float ${dU}, ${rU};
+          void main(){
+            vec2 P = (modelMatrix * vec4(position, 1.0)).xy;
+            vOrig = P;
+            vec2 diagIn = ${diagU};
+            vec2 toCorner = -diagIn;
+            float D = ${dU};
+            float r = ${rU};
+            float s = D - dot(P - ${cornerU}, diagIn);
+            vS = s;
+            vec3 pos = vec3(P, 0.0);
+            vec3 n = vec3(0.0, 0.0, 1.0);
+            float th = 0.0;
+            if (s > 0.0) {
+              th = s / r;
+              float u, z;
+              if (th < 3.14159265) { u = r * sin(th); z = r * (1.0 - cos(th)); }
+              else { u = -(s - 3.14159265 * r); z = 2.0 * r; }
+              pos.xy = P + toCorner * (u - s);
+              pos.z = z;
+              float thc = min(th, 3.14159265);
+              n = normalize(vec3(toCorner * (-sin(thc)), cos(thc)));
+            }
+            pos.z += 0.6;
+            vTh = th;
+            vN = n;
+            vCur = pos.xy;
+            gl_Position = projectionMatrix * viewMatrix * vec4(pos, 1.0);
+          }`,
+        fragmentShader: NOISE + WEAVE + `
+          varying vec2 vOrig, vCur;
+          varying vec3 vN;
+          varying float vS, vTh;
+          uniform vec2 uMouse, uRes;
+          uniform float uTime;
+          uniform sampler2D uUiTex, uNameTex;
+          uniform vec4 uNameRect;
+          void main(){
+            if (vS <= 0.0) discard;
+            vec3 geoN = vN;
+            bool back = geoN.z < 0.0;
+            if (back) geoN = -geoN;
+            vec3 N = normalize(mix(weaveNormal(vOrig), geoN, clamp(vTh * 2.2, 0.0, 1.0)));
+
+            vec3 col = weaveColor(vOrig);
+            float lite = cursorLight(vCur, N, uMouse);
+            if (!back) {
+              // the name is printed ON this page — it bends and travels with the paper
+              vec2 nUV = (vOrig - uNameRect.xy) / uNameRect.zw;
+              if (nUV.x > 0.0 && nUV.x < 1.0 && nUV.y > 0.0 && nUV.y < 1.0) {
+                float inkN = texture2D(uNameTex, nUV).a;
+                vec3 redN = vec3(0.647, 0.055, 0.110);
+                redN *= 0.92 + 0.22 * lite;
+                redN -= (weaveColor(vOrig).r - 0.92) * 0.6;
+                col = mix(col, redN, inkN * 0.985);
+              }
+              col = inkOn(col, vOrig, lite, uUiTex, uRes);
+            }
+            else col = col * 1.012;
+            col *= 0.94 + 0.30 * lite;
+            col *= 1.0 - 0.07 * sin(min(vTh, 3.14159265));
+
+            // identical film grain AND vignette as the flat page — in screen space —
+            // otherwise the sheet is brighter than the page near screen edges (the line)
+            float g = (hash(vCur + fract(uTime) * 137.0) - 0.5) * 0.05;
+            col += g;
+            vec2 q = vCur / uRes - 0.5;
+            col *= 1.0 - 0.14 * dot(q, q) * 2.2;
+            gl_FragColor = vec4(col, 1.0);
+          }`
+      });
+    }
+
+    let bgMesh, curlR, curlL;
+    function build() {
+      const W = window.innerWidth, H = window.innerHeight;
+      renderer.setSize(W, H);
+      camera = new THREE.OrthographicCamera(0, W, 0, H, -4000, 4000);
+      camera.position.z = 10;
+
+      uniforms.uRes.value.set(W, H);
+      uniforms.uCornerR.value.set(W, 0);
+      uniforms.uCornerL.value.set(0, 0);
+
+      if (bgMesh) { scene.remove(bgMesh); bgMesh.geometry.dispose(); }
+      bgMesh = new THREE.Mesh(new THREE.PlaneGeometry(W, H), bgMat);
+      bgMesh.position.set(W / 2, H / 2, 0);
+      scene.add(bgMesh);
+
+      const S = (W + H) * 1.4, SEG = 288;
+      if (curlR) { scene.remove(curlR); curlR.geometry.dispose(); }
+      const gR = new THREE.PlaneGeometry(S, S, SEG, SEG);
+      gR.translate(-S / 2, S / 2, 0);
+      curlR = new THREE.Mesh(gR, curlMaterial('uCornerR', 'uDiagR', 'uDR', 'uRR'));
+      curlR.position.set(W, 0, 0);
+      scene.add(curlR);
+
+      if (curlL) { scene.remove(curlL); curlL.geometry.dispose(); }
+      const gL = new THREE.PlaneGeometry(S, S, SEG, SEG);
+      gL.translate(S / 2, S / 2, 0);
+      curlL = new THREE.Mesh(gL, curlMaterial('uCornerL', 'uDiagL', 'uDL', 'uRL'));
+      curlL.position.set(0, 0, 0);
+      scene.add(curlL);
+
+      layoutName();
+      layoutTexts();
+    }
+
+    function layoutName() {
+      const W = window.innerWidth, H = window.innerHeight;
+      const c = document.createElement('canvas');
+      const CW = 4096;
+      const probe = c.getContext('2d');
+      const F = 400;
+      probe.font = '400 ' + F + 'px "Archivo Black", "Arial Black", Arial, sans-serif';
+      const m = probe.measureText('JAYDEN NAGEL');
+      const asc = m.actualBoundingBoxAscent || F * 0.72;
+      const scale = CW / m.width;
+      const CH = Math.ceil(asc * scale) + 8;
+      c.width = CW; c.height = CH;
+      const ctx = c.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.font = '400 ' + F + 'px "Archivo Black", "Arial Black", Arial, sans-serif';
+      ctx.fillStyle = '#fff';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('JAYDEN NAGEL', 0, asc);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.LinearFilter;
+      tex.flipY = false;
+      const old = uniforms.uNameTex.value;
+      uniforms.uNameTex.value = tex;
+      if (old && old.dispose) old.dispose();
+
+      const w = W - 2 * MM3;
+      const h = w * (CH / CW);
+      uniforms.uNameRect.value.set(MM3, H - h, w, h);
+    }
+
+    function withShown(el, fn) {
+      const inline = el.getAttribute('style');
+      el.style.display = 'block';
+      el.style.visibility = 'hidden';
+      fn();
+      if (inline === null) el.removeAttribute('style');
+      else el.setAttribute('style', inline);
+    }
+
+    function layoutTexts() {
+      const W = window.innerWidth, H = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio, 2);
+
+      function makeTex(draw) {
+        const c = document.createElement('canvas');
+        c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+        const ctx = c.getContext('2d');
+        ctx.scale(dpr, dpr);
+        draw(ctx);
+        const tex = new THREE.CanvasTexture(c);
+        tex.minFilter = THREE.LinearFilter;
+        tex.flipY = false;
+        return tex;
+      }
+      function swap(key, tex) {
+        const old = uniforms[key].value;
+        uniforms[key].value = tex;
+        if (old && old.dispose) old.dispose();
+      }
+      function drawEl(ctx, el, alignRight) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        const cs = getComputedStyle(el);
+        ctx.font = '400 ' + cs.fontSize + ' "Archivo Black", "Arial Black", Arial, sans-serif';
+        ctx.fillStyle = '#fff';
+        ctx.globalAlpha = parseFloat(cs.opacity) || 1;
+        ctx.textBaseline = 'top';
+        ctx.textAlign = alignRight ? 'right' : 'left';
+        ctx.fillText(el.textContent.toUpperCase(), alignRight ? r.right : r.left, r.top);
+        ctx.globalAlpha = 1;
+      }
+
+      swap('uUiTex', makeTex(ctx => {
+        [menuBtn, contactBtn].forEach(btn => {
+          const r = btn.getBoundingClientRect();
+          const cs = getComputedStyle(btn);
+          ctx.font = '400 ' + cs.fontSize + ' "Archivo Black", "Arial Black", Arial, sans-serif';
+          ctx.fillStyle = '#fff';
+          ctx.textBaseline = 'top';
+          ctx.fillText(btn.textContent.toUpperCase(),
+            r.left + parseFloat(cs.paddingLeft), r.top + parseFloat(cs.paddingTop));
+        });
+      }));
+
+      swap('uOpenTex', makeTex(ctx => {
+        document.querySelectorAll('.peek span').forEach(el => {
+          drawEl(ctx, el, el.closest('.peek').id === 'peekR');
+        });
+        ctx.textAlign = 'left';
+      }));
+
+      // print each overlay's contents onto its under-page, at exact DOM positions
+      const contactOv = document.getElementById('contactOverlay');
+      const menuOv = document.getElementById('menuOverlay');
+      let texR, texL;
+      withShown(contactOv, () => {
+        texR = makeTex(ctx => {
+          contactOv.querySelectorAll('.overlay-inner a, .overlay-inner .placeholder')
+            .forEach(el => drawEl(ctx, el, false));
+          ctx.textAlign = 'left';
+        });
+      });
+      withShown(menuOv, () => {
+        texL = makeTex(ctx => {
+          menuOv.querySelectorAll('.overlay-inner a, .overlay-inner .placeholder')
+            .forEach(el => drawEl(ctx, el, false));
+          ctx.textAlign = 'left';
+        });
+      });
+      swap('uUnderTexR', texR);
+      swap('uUnderTexL', texL);
+    }
+
+    build();
+
+    renderer.compile(scene, camera);
+    const progs = renderer.info.programs || [];
+    for (let i = 0; i < progs.length; i++) {
+      const d = progs[i].diagnostics;
+      if (d && d.runnable === false) { document.body.classList.remove('gl-on'); return false; }
+    }
+
+    window.addEventListener('resize', () => {
+      clearTimeout(initGL._rT);
+      initGL._rT = setTimeout(build, 150);
+    });
+
+    initGL.step = function () {
+      uniforms.uTime.value = clock.getElapsedTime();
+      light.x += (mouse.x - light.x) * 0.12;
+      light.y += (mouse.y - light.y) * 0.12;
+      uniforms.uMouse.value.set(light.x, light.y);
+
+      const dR = foldDiagFor(corners[0]), dL = foldDiagFor(corners[1]);
+      uniforms.uDiagR.value.set(dR[0], dR[1]);
+      uniforms.uDiagL.value.set(dL[0], dL[1]);
+      uniforms.uDR.value = corners[0].current * 0.7071;
+      uniforms.uDL.value = corners[1].current * 0.7071;
+      uniforms.uRR.value = Math.min(34 + corners[0].current * 0.16, 320);
+      uniforms.uRL.value = Math.min(34 + corners[1].current * 0.16, 320);
+      // OPEN cue: full during the hover peek, slips away as the real page-turn sweeps past
+      uniforms.uOAR.value = corners[0].current < 2 ? 0 : Math.max(0, Math.min(1, 1 - (corners[0].current - 520) / 260));
+      uniforms.uOAL.value = corners[1].current < 2 ? 0 : Math.max(0, Math.min(1, 1 - (corners[1].current - 520) / 260));
+      renderer.render(scene, camera);
+    };
+    return true;
+  }
+
+  function boot() {
+    glActive = initGL();
+    (function loop() {
+      stepCorners();
+      if (glActive) initGL.step();
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  if (document.fonts && document.fonts.load) {
+    Promise.race([
+      document.fonts.load('400 100px "Archivo Black"').then(function(){ return document.fonts.ready; }),
+      new Promise(function(res){ setTimeout(res, 2500); })
+    ]).then(boot);
+  } else { boot(); }
+})();
+</script>
+</body>
+</html>
